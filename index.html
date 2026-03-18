@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpenSync – Privacy Policy</title>
+  <meta name="description" content="ExpenSync Privacy Policy — how we handle your expense data, SMS, camera, and TapSplit session data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design Tokens — matches app dark theme ── */
+    :root {
+      --bg:            #000000;
+      --bg2:           #1c1c1e;
+      --bg3:           #2c2c2e;
+      --border:        rgba(255,255,255,0.1);
+      --text:          #ffffff;
+      --text-2:        rgba(255,255,255,0.6);
+      --text-3:        rgba(255,255,255,0.35);
+      --accent:        #5974e8;
+      --accent-dim:    rgba(89,116,232,0.15);
+      --accent-border: rgba(89,116,232,0.3);
+      --green:         #34c759;
+      --green-dim:     rgba(52,199,89,0.12);
+      --red-dim:       rgba(255,69,58,0.1);
+      --radius:        12px;
+      --font:          'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); }
+    a:hover { opacity: 0.8; }
+
+    /* ── Layout ── */
+    .page { max-width: 680px; margin: 0 auto; padding: 0 20px 80px; }
+
+    /* ── Header ── */
+    header { padding: 52px 0 28px; }
+    .app-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .app-icon {
+      width: 52px; height: 52px; border-radius: 13px; flex-shrink: 0;
+      background: linear-gradient(135deg, #5974e8, #9b59b6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 900; color: #fff;
+    }
+    .app-meta { line-height: 1.3; }
+    .app-meta strong { font-size: 1rem; font-weight: 700; }
+    .app-meta span { display: block; font-size: 0.8rem; color: var(--text-3); font-weight: 400; margin-top: 2px; }
+    h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .header-dates { font-size: 0.82rem; color: var(--text-3); }
+    .header-dates strong { color: var(--text-2); }
+
+    /* ── Summary cards (matches app's infoCard + securityCard) ── */
+    .summary-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin: 28px 0 36px;
+    }
+    .summary-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+    }
+    .summary-card-icon { font-size: 1.3rem; margin-bottom: 10px; }
+    .summary-card h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+    .summary-card p  { font-size: 0.78rem; color: var(--text-2); line-height: 1.55; }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-3);
+      padding-bottom: 10px; margin: 36px 0 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Policy card style ── */
+    .policy-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px; margin-bottom: 10px;
+    }
+    .policy-card h2 {
+      font-size: 0.95rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .policy-num {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent-dim); border: 1px solid var(--accent-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 800; color: var(--accent);
+    }
+    .policy-card p { font-size: 0.875rem; color: var(--text-2); line-height: 1.7; margin-bottom: 10px; }
+    .policy-card p:last-child { margin-bottom: 0; }
+    .policy-card h3 { font-size: 0.82rem; font-weight: 700; color: var(--text); margin: 14px 0 6px; }
+    .policy-card ul, .policy-card ol {
+      padding-left: 18px; font-size: 0.875rem; color: var(--text-2);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+
+    /* ── Data table ── */
+    .data-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.82rem; margin: 14px 0;
+    }
+    .data-table th {
+      background: var(--bg3); padding: 9px 14px;
+      text-align: left; font-weight: 600; font-size: 0.72rem;
+      color: var(--text-3); letter-spacing: 0.05em; text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table td {
+      padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: var(--text-2); vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 50px;
+      font-size: 0.68rem; font-weight: 700;
+    }
+    .badge-yes  { background: var(--green-dim); color: var(--green); }
+    .badge-no   { background: var(--red-dim); color: #ff453a; }
+    .badge-hash { background: var(--bg3); color: var(--text-2); }
+
+    /* ── Callouts ── */
+    .callout {
+      border-radius: 8px; padding: 12px 16px;
+      font-size: 0.82rem; line-height: 1.6; margin: 12px 0 0;
+      display: flex; gap: 10px;
+    }
+    .callout-green { background: var(--green-dim); border: 1px solid rgba(52,199,89,0.25); color: #4ade80; }
+    .callout-blue  { background: var(--accent-dim); border: 1px solid var(--accent-border); color: #93c5fd; }
+    .callout-icon  { flex-shrink: 0; font-size: 0.9rem; margin-top: 1px; }
+
+    /* ── Table of contents ── */
+    .toc {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px; margin-bottom: 0;
+    }
+    .toc-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 12px; }
+    .toc ol { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+    .toc ol li a { font-size: 0.85rem; color: var(--accent); text-decoration: none; }
+    .toc ol li a:hover { color: #fff; }
+
+    /* ── Contact ── */
+    .contact-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+      display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px;
+    }
+    .contact-icon {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      background: var(--accent-dim); border: 1px solid var(--accent-border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .contact-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+    .contact-sub { font-size: 0.82rem; color: var(--text-2); margin-bottom: 10px; }
+    .contact-email-btn {
+      display: inline-flex; align-items: center;
+      background: var(--accent); color: #fff;
+      padding: 8px 16px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600;
+    }
+    .contact-email-btn:hover { opacity: 0.85; }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 40px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-3);
+      text-align: center; line-height: 1.8;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.6rem; }
+      .summary-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <header>
+      <div class="app-row">
+        <div class="app-icon">E</div>
+        <div class="app-meta">
+          <strong>ExpenSync</strong>
+          <span>Smart Expense Tracking · iOS</span>
+        </div>
+      </div>
+      <h1>Privacy Policy</h1>
+      <p class="header-dates">
+        <strong>Effective Date:</strong> March 16, 2026 &nbsp;·&nbsp;
+        <strong>Last Updated:</strong> March 16, 2026
+      </p>
+    </header>
+
+    <!-- Summary Cards (mirrors app's infoCard + securityCard storyboard outlets) -->
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-card-icon">📱</div>
+        <h3>On-Device AI</h3>
+        <p>Receipt OCR and SMS parsing run entirely on your iPhone. No images or messages are uploaded.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-icon">🛡️</div>
+        <h3>Secure by Design</h3>
+        <p>Your data is encrypted in transit and at rest. Passwords are never stored in plaintext.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-icon">🚫</div>
+        <h3>No Ads or Tracking</h3>
+        <p>ExpenSync contains no ad networks, no analytics SDKs, and your data is never sold.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-icon">☁️</div>
+        <h3>Cloud Backup</h3>
+        <p>Expenses and sessions sync securely to the cloud so you never lose your data if you reinstall.</p>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+      <div class="toc-title">Contents</div>
+      <ol>
+        <li><a href="#s1">Who We Are</a></li>
+        <li><a href="#s2">Information We Collect</a></li>
+        <li><a href="#s3">How We Use Your Information</a></li>
+        <li><a href="#s4">On-Device Processing</a></li>
+        <li><a href="#s5">Data Sharing &amp; Disclosure</a></li>
+        <li><a href="#s6">Data Retention</a></li>
+        <li><a href="#s7">Security</a></li>
+        <li><a href="#s8">Your Rights &amp; Choices</a></li>
+        <li><a href="#s9">Third-Party Services</a></li>
+        <li><a href="#s10">Changes to This Policy</a></li>
+        <li><a href="#s11">Contact Us</a></li>
+      </ol>
+    </div>
+
+    <!-- Section label -->
+    <div class="section-label">Full Policy</div>
+
+    <!-- 1. Who We Are -->
+    <div class="policy-card" id="s1">
+      <h2><span class="policy-num">1</span> Who We Are</h2>
+      <p>ExpenSync ("we," "our," or "us") is an independent iOS application that helps individuals track personal expenses and split shared costs with friends via TapSplit sessions. This Privacy Policy explains how we collect, use, store, and protect information when you use the ExpenSync iOS application ("App").</p>
+      <p>By using the App, you agree to the practices described herein. If you do not agree, please discontinue use of the App.</p>
+    </div>
+
+    <!-- 2. Information We Collect -->
+    <div class="policy-card" id="s2">
+      <h2><span class="policy-num">2</span> Information We Collect</h2>
+      <h3>2.1 Information You Provide</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>Data Type</th><th>Purpose</th><th>Cloud Stored</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Name</td>
+            <td>Display in app and TapSplit sessions</td>
+            <td><span class="badge badge-yes">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Email address</td>
+            <td>Authentication, password reset</td>
+            <td><span class="badge badge-yes">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Password</td>
+            <td>Authentication — securely hashed, never plaintext</td>
+            <td><span class="badge badge-hash">Hashed only</span></td>
+          </tr>
+          <tr>
+            <td>Expense records</td>
+            <td>Core functionality — amounts, vendors, categories, XP</td>
+            <td><span class="badge badge-yes">Yes</span></td>
+          </tr>
+          <tr>
+            <td>TapSplit sessions</td>
+            <td>Group expense sessions, balances, settlements</td>
+            <td><span class="badge badge-yes">Yes</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2.2 Processed On-Device Only — Never Uploaded</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>Data Type</th><th>How It's Used</th><th>Uploaded</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SMS / banking alerts</td>
+            <td>Locally parsed to detect transaction amount, vendor, and date. Raw SMS content stays on device.</td>
+            <td><span class="badge badge-no">Never</span></td>
+          </tr>
+          <tr>
+            <td>Camera / receipt images</td>
+            <td>Analyzed on-device by Apple Vision &amp; Apple Intelligence OCR. Images never transmitted.</td>
+            <td><span class="badge badge-no">Never</span></td>
+          </tr>
+          <tr>
+            <td>Multipeer session data</td>
+            <td>Sent directly device-to-device over Bluetooth/Wi-Fi. Does not route through servers.</td>
+            <td><span class="badge badge-no">Never</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout callout-green">
+        <span class="callout-icon">✅</span>
+        We do not collect device identifiers (IDFA), location data, contact lists, browsing history, or any data beyond what is listed above.
+      </div>
+    </div>
+
+    <!-- 3. How We Use -->
+    <div class="policy-card" id="s3">
+      <h2><span class="policy-num">3</span> How We Use Your Information</h2>
+      <ul>
+        <li><strong>Account management:</strong> Creating and authenticating your account, enabling password resets.</li>
+        <li><strong>Core functionality:</strong> Storing, syncing, and displaying your expense and TapSplit session data.</li>
+        <li><strong>XP system:</strong> Tracking experience points awarded for logging expenses and creating sessions.</li>
+        <li><strong>Service improvements:</strong> Anonymized, aggregated data to identify bugs and improve performance.</li>
+        <li><strong>Transactional emails:</strong> Password reset links and critical service notices only. No marketing without explicit opt-in.</li>
+      </ul>
+      <div class="callout callout-green" style="margin-top:14px;">
+        <span class="callout-icon">🚫</span>
+        We never use your data for advertising, profiling, or sale to any third party.
+      </div>
+    </div>
+
+    <!-- 4. On-Device Processing -->
+    <div class="policy-card" id="s4">
+      <h2><span class="policy-num">4</span> On-Device Processing</h2>
+      <h3>Receipt Scanning (OCR)</h3>
+      <p>When you use 'Scan Receipt', ExpenSync uses Apple's <strong>Vision framework</strong> and <strong>Apple Intelligence (Foundation Models)</strong> to recognize text and extract expense data on your device. Receipt images are deleted immediately after processing. No images or raw OCR text are ever sent to ExpenSync servers.</p>
+
+      <h3>SMS Bank Alert Detection</h3>
+      <p>When you use 'Log SMS', ExpenSync reads your banking SMS messages on-device using pattern matching. It extracts the transaction amount, debit/credit direction, vendor, date, and masked account number. No raw SMS content is ever transmitted — only the extracted structured data (amount, vendor, date) which you review before saving.</p>
+
+      <h3>TapSplit Multipeer Sync</h3>
+      <p>Session data shared between nearby participants is transmitted directly device-to-device using Apple's Multipeer Connectivity framework over Bluetooth and Wi-Fi Direct. This traffic does not route through ExpenSync servers. Changes are queued locally and synced to the cloud when internet is available.</p>
+    </div>
+
+    <!-- 5. Data Sharing -->
+    <div class="policy-card" id="s5">
+      <h2><span class="policy-num">5</span> Data Sharing &amp; Disclosure</h2>
+      <p>We do not sell, rent, or trade your personal information. Data may be shared only in these limited circumstances:</p>
+      <ul>
+        <li><strong>Supabase (cloud backend):</strong> Authentication, database, and file storage. Supabase operates under strict data processing agreements. <a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></li>
+        <li><strong>Legal obligations:</strong> Where required by applicable law, court order, or governmental authority.</li>
+        <li><strong>Safety:</strong> To protect the rights, property, or safety of ExpenSync or our users, where permitted by law.</li>
+      </ul>
+      <div class="callout callout-blue" style="margin-top:14px;">
+        <span class="callout-icon">ℹ️</span>
+        We have no advertising partners, analytics SDKs, or data broker relationships.
+      </div>
+    </div>
+
+    <!-- 6. Retention -->
+    <div class="policy-card" id="s6">
+      <h2><span class="policy-num">6</span> Data Retention</h2>
+      <p>We retain your account and expense data for as long as your account is active. If you request account deletion, we will permanently delete your personal data within <strong>30 days</strong>, except where retention is required by applicable law.</p>
+      <p>On-device data (SMS parsing cache, offline expense queue) is cleared when you delete the app from your device.</p>
+    </div>
+
+    <!-- 7. Security -->
+    <div class="policy-card" id="s7">
+      <h2><span class="policy-num">7</span> Security</h2>
+      <ul>
+        <li>All data in transit is encrypted via TLS/HTTPS.</li>
+        <li>Passwords are hashed using bcrypt — never stored in plaintext.</li>
+        <li>Cloud data is protected by Supabase Row-Level Security (RLS), ensuring you can only access your own data.</li>
+        <li>Authentication tokens are stored in the iOS Keychain.</li>
+        <li>XP data and personal identifiers are isolated per user in the database.</li>
+      </ul>
+      <p style="margin-top:12px;">No method of internet transmission is 100% secure. While we take all reasonable steps, we cannot guarantee absolute security.</p>
+    </div>
+
+    <!-- 8. Your Rights -->
+    <div class="policy-card" id="s8">
+      <h2><span class="policy-num">8</span> Your Rights &amp; Choices</h2>
+      <ul>
+        <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+        <li><strong>Correction:</strong> Update your name via Profile settings in the app.</li>
+        <li><strong>Deletion:</strong> Request permanent deletion of your account and all data.</li>
+        <li><strong>Revoke permissions:</strong> Remove SMS or Camera access anytime via iOS Settings → ExpenSync.</li>
+        <li><strong>Data portability:</strong> Request an export of your expense data in structured format.</li>
+      </ul>
+      <p style="margin-top:12px;">Email <a href="mailto:aniket.bhatia0329@gmail.com">aniket.bhatia0329@gmail.com</a> to exercise any of these rights. We respond within 30 days.</p>
+    </div>
+
+    <!-- 9. Third-Party -->
+    <div class="policy-card" id="s9">
+      <h2><span class="policy-num">9</span> Third-Party Services</h2>
+      <ul>
+        <li><strong>Supabase</strong> — Cloud database, auth, storage. <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Privacy Policy ↗</a></li>
+        <li><strong>Apple (Vision, Foundation Models, Multipeer Connectivity, Keychain)</strong> — On-device AI, connectivity, and secure storage. <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Apple Privacy Policy ↗</a></li>
+      </ul>
+    </div>
+
+    <!-- 10. Changes -->
+    <div class="policy-card" id="s10">
+      <h2><span class="policy-num">10</span> Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last Updated" date. If changes are material, you will be notified via email or an in-app notice. Continued use of the App after changes constitutes acceptance of the updated policy.</p>
+    </div>
+
+    <!-- 11. Contact -->
+    <div class="policy-card" id="s11">
+      <h2><span class="policy-num">11</span> Contact Us</h2>
+      <p>For any questions, requests, or concerns about this Privacy Policy:</p>
+    </div>
+
+    <!-- Contact card -->
+    <div class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-title">Privacy &amp; Support</div>
+        <div class="contact-sub">We respond to all privacy inquiries within 30 business days.</div>
+        <a href="mailto:aniket.bhatia0329@gmail.com" class="contact-email-btn">
+          aniket.bhatia0329@gmail.com
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      © 2026 ExpenSync · Version 1.0<br/>
+      <span style="font-size:0.72rem; opacity:0.5; margin-top:4px; display:block;">Available on the App Store · Requires iOS 17+</span>
+    </footer>
+
+  </div>
+</body>
+</html>
